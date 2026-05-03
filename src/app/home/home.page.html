@@ -19,18 +19,20 @@
           <p style="margin-bottom: 25px;">Siapa nama atlet hari ini?</p>
           
           <div class="input-wrapper">
-            <ion-item lines="none" class="custom-ion-item">
-              <ion-input
-                #nameInput
+            <ion-item lines="none" class="custom-ion-item" (click)="focusInput()">
+              <ion-input 
+                #namaInput
+                class="custom-input"
+                placeholder="Ketik nama di sini..."
                 type="text"
                 [(ngModel)]="userName"
-                placeholder="Ketik namamu..."
-                class="custom-input"
                 enterkeyhint="done"
                 inputmode="text"
+                autocapitalize="words"
                 (ionFocus)="onInputFocus()"
                 (ionBlur)="onInputBlur()"
-                (keyup.enter)="userName && userName.trim().length > 0 ? saveInitialName() : null">
+                (keyup.enter)="userName && userName.trim().length > 0 ? saveInitialName() : null"
+                [clearInput]="true">
               </ion-input>
             </ion-item>
           </div>

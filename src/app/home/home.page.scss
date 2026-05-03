@@ -69,33 +69,52 @@ ion-header {
   margin: 20px 0; 
   padding: 0;
   position: relative;
-  z-index: 10;
+  z-index: 1000; /* Tingkatkan z-index untuk memastikan di atas */
   
-  .custom-ion-item {
-    --background: #f4f7f9 !important; 
-    --border-color: #ff8800 !important;
-    border: 3px solid #ff8800;
-    border-radius: 15px;
-    padding: 0 5px;
-    min-height: 60px;
-    --highlight-height: 0 !important;
+  .input-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+    z-index: 1001;
   }
   
+  .custom-ion-item {
+    --background: #f6f9fc !important;
+    --border-radius: 24px;
+    --inner-padding-end: 10px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --box-shadow: none;
+    border: 2px solid #ff8c00;
+    background: #f6f9fc !important;
+    width: 100%;
+    min-height: 70px;
+    align-items: center;
+  }
+
   .custom-input { 
-    --color: #001a33 !important;
-    --background: transparent !important;
-    --padding-start: 15px !important;
-    --padding-end: 15px !important;
-    --padding-top: 15px !important;
-    --padding-bottom: 15px !important;
-    font-weight: 900; 
+    min-height: 60px !important; /* Tingkatkan tinggi untuk area tap yang lebih besar */
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --padding-top: 15px;
+    --padding-bottom: 15px;
+    flex-shrink: 0;
     font-size: 1.2rem;
-    text-align: center;
-    width: 100% !important;
+    font-weight: 600;
     pointer-events: auto !important;
-    caret-color: #ff8800 !important;
     -webkit-user-select: text !important;
     user-select: text !important;
+    -webkit-tap-highlight-color: transparent;
+    caret-color: #ff8800 !important;
+    width: 100% !important;
+    --background: transparent !important;
+    --color: #001a33 !important;
+    --placeholder-color: #999 !important;
+    --highlight-height: 0 !important;
+    position: relative;
+    z-index: 1002;
   }
 }
 

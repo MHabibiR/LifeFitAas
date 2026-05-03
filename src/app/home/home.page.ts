@@ -20,7 +20,7 @@ import { Keyboard } from '@capacitor/keyboard';
   imports: [IonicModule, CommonModule, FormsModule]
 })
 export class HomePage implements OnInit {
-  @ViewChild('nameInput') nameInput!: IonInput;
+  @ViewChild('namaInput', { static: false }) namaInput!: IonInput;
 
   currentTab: string = 'LATIHAN'; 
   userName: string = "";
@@ -69,13 +69,42 @@ export class HomePage implements OnInit {
   }
 
   onInputFocus(): void {
+    // Fokus otomatis sudah memunculkan keyboard.
+    // Pastikan input native terfokus jika belum.
     if (this.platform.is('android') || this.platform.is('ios')) {
-      Keyboard.show();
+      setTimeout(() => {
+        if (this.namaInput) {
+          this.namaInput.getInputElement().then(input => {
+            input.focus();
+          }).catch(err => {
+            console.warn('Fallback native focus failed:', err);
+          });
+        }
+      }, 50);
     }
   }
 
   onInputBlur(): void {
-    Keyboard.hide();
+    // Biarkan OS menangani keyboard hide secara default.
+  }
+
+  async focusInput(): Promise<void> {
+    if (!this.namaInput) {
+      return;
+    }
+
+    try {
+      await this.namaInput.setFocus();
+    } catch (err) {
+      console.warn('Set focus failed:', err);
+    }
+
+    try {
+      const nativeInput = await this.namaInput.getInputElement();
+      nativeInput.focus();
+    } catch (err) {
+      console.warn('Native input focus failed:', err);
+    }
   }
 
   async ngOnInit(): Promise<void> {
