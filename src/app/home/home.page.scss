@@ -1,0 +1,202 @@
+/* --- 1. PERBAIKAN AREA AMAN (STATUS BAR) --- */
+ion-header {
+  // Menghindari jam/notch Android
+  padding-top: env(safe-area-inset-top);
+  background: #001a33;
+}
+
+/* LOGO STABIL */
+.brand-lite { 
+  font-family: 'Brush Script MT', 'cursive', sans-serif; 
+  font-size: 1.8rem; 
+  color: #ff8800 !important; 
+  display: inline-block; 
+  vertical-align: middle; 
+}
+.brand-fit { 
+  font-family: 'Impact', sans-serif; 
+  font-weight: 900; 
+  font-style: italic; 
+  font-size: 1.4rem; 
+  color: #ffffff !important; 
+  margin-left: 2px; 
+  display: inline-block; 
+  vertical-align: middle; 
+}
+
+/* --- 2. LAYOUT & BACKGROUND --- */
+.header-blue { --background: #001a33; }
+.sporty-layout { 
+  min-height: 100vh; 
+  background: #001a33 !important; 
+  padding-bottom: 100px; // Jarak lebih untuk navigasi bawah
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0); 
+  background-size: 25px 25px;
+}
+.container-padding { padding: 20px; }
+.welcome-txt { color: white !important; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; }
+
+/* --- 3. INPUT PROFIL (ONBOARDING) --- */
+.onboarding {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 75vh; 
+  
+  .welcome-box {
+    background: white !important;
+    padding: 40px 25px;
+    border-radius: 30px;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    
+    h2 {
+      font-weight: 900;
+      color: #001a33 !important;
+      margin: 15px 0 5px 0;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+    }
+    
+    p { color: #666 !important; font-size: 1rem; margin-bottom: 25px; }
+  }
+}
+
+/* Wrapper Input Profil agar Mudah Diketik */
+.input-wrapper { 
+  background: transparent !important; 
+  margin: 20px 0; 
+  padding: 0;
+  position: relative;
+  z-index: 10;
+  
+  .custom-ion-item {
+    --background: #f4f7f9 !important; 
+    --border-color: #ff8800 !important;
+    border: 3px solid #ff8800;
+    border-radius: 15px;
+    padding: 0 5px;
+    min-height: 60px;
+    --highlight-height: 0 !important;
+  }
+  
+  .custom-input { 
+    --color: #001a33 !important;
+    --background: transparent !important;
+    --padding-start: 15px !important;
+    --padding-end: 15px !important;
+    --padding-top: 15px !important;
+    --padding-bottom: 15px !important;
+    font-weight: 900; 
+    font-size: 1.2rem;
+    text-align: center;
+    width: 100% !important;
+    pointer-events: auto !important;
+    caret-color: #ff8800 !important;
+    -webkit-user-select: text !important;
+    user-select: text !important;
+  }
+}
+
+
+.btn-start {
+  margin-top: 15px;
+  --box-shadow: 0 4px 15px rgba(255, 136, 0, 0.4);
+  font-weight: 900;
+  height: 60px; // Tombol tebal anti-meleset
+  font-size: 1.1rem;
+}
+
+/* --- 4. PROGRESS BAR MEMBARA 🔥 --- */
+.progress-box {
+  background: white !important; border-radius: 15px; padding: 15px; margin-bottom: 20px;
+  .progress-txt { 
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 8px; 
+    span { font-weight: 900; color: #001a33 !important; } 
+  }
+  .bar-track { 
+    height: 14px; background: #eee !important; border-radius: 10px; overflow: hidden; 
+    .bar-fill { 
+      height: 100%; 
+      background: linear-gradient(90deg, #ff4500, #ff8c00, #ffd700) !important; 
+      transition: width 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67); 
+    }
+  }
+}
+
+/* --- 5. GRID AKTIVITAS --- */
+.mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.activity-box { 
+  background: white !important; border-radius: 20px; padding: 20px; text-align: center; position: relative; 
+  border-bottom: 6px solid var(--act-color); 
+  transition: transform 0.2s;
+
+  &:active { transform: scale(0.95); } // Efek tekan
+
+  .icon-circle { 
+    width: 55px; height: 55px; background: #f0f7ff !important; 
+    border-radius: 50%; margin: 0 auto 10px; 
+    display: flex; align-items: center; justify-content: center; 
+  }
+  .act-icon { font-size: 2.2rem; color: var(--act-color) !important; }
+  .act-name { font-weight: 900; font-size: 0.8rem; color: #222 !important; text-transform: uppercase; } 
+  
+  &.done { 
+    background: var(--act-color) !important; 
+    .act-name, .act-icon { color: white !important; } 
+    .icon-circle { background: rgba(255,255,255,0.2) !important; }
+  }
+}
+
+/* --- 6. TIMER & FOOTER --- */
+.timer-card { 
+  background: white !important; border-radius: 25px; padding: 30px; text-align: center; margin-bottom: 20px; 
+  h1 { font-size: 4.5rem; font-weight: 900; color: #222 !important; margin: 10px 0; } 
+  h1.active { color: #ff8800 !important; animation: pulse 1s infinite; } 
+}
+
+.bottom-nav { 
+  background: #001a33 !important; 
+  display: flex; 
+  justify-content: space-around; 
+  padding: 10px 0 25px 0; // Padding bawah lebih untuk navigasi gesture Android
+  border-top: 1px solid rgba(255,255,255,0.1); 
+  
+  .nav-item { 
+    color: #556677 !important; 
+    text-align: center;
+    &.active { color: #ff8800 !important; } 
+    span { display: block; font-size: 0.7rem; font-weight: 900; margin-top: 4px; } 
+  } 
+}
+
+/* --- 7. STATS & LAINNYA --- */
+.quote-card { 
+  background: rgba(255, 255, 255, 0.05); border-left: 5px solid #ff8800; 
+  padding: 15px; margin-bottom: 20px; border-radius: 10px; 
+  p { color: #ddd !important; font-style: italic; margin: 0; font-size: 0.9rem; } 
+}
+
+.stat-card { 
+  background: white !important; border-radius: 20px; padding: 25px; text-align: center; 
+  .chart-container { height: 150px; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 2px solid #eee; margin-bottom: 35px; }
+  .chart-bar { 
+    width: 35px; background: #ddd; border-radius: 8px 8px 0 0; position: relative; 
+    &.active { background: linear-gradient(to top, #ff8800, #ffbb00); } 
+    small { position: absolute; bottom: -25px; left: 0; width: 100%; color: #666; font-size: 0.7rem; font-weight: bold; } 
+  }
+}
+
+@keyframes pulse { 
+  0% { transform: scale(1); } 
+  50% { transform: scale(1.02); } 
+  100% { transform: scale(1); } 
+}
+
+.profile-name {
+  color: #ffffff !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
